@@ -1,0 +1,12 @@
+Daily Email Backup is installed.
+
+One Thunderbird confirmation is still required: Thunderbird deliberately requires users to approve any add-on that can read email.
+
+1. Open Thunderbird.
+2. Open Add-ons and Themes.
+3. Select the gear menu and choose "Install Add-on From File...".
+4. Select "Install Thunderbird Add-on.xpi" from this installation folder.
+5. Approve the permission prompt.
+6. Click the Email Backup toolbar button, choose your backup folder, and run the first backup.
+
+The app reads messages only to create .eml backups. It does not alter messages on Thunderbird or the mail server.

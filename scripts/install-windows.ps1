@@ -31,7 +31,7 @@ if (-not $Thunderbird) {
 if ($Thunderbird) {
     $action = New-ScheduledTaskAction -Execute $Thunderbird
     $trigger = New-ScheduledTaskTrigger -Daily -At 2:00AM
-    Register-ScheduledTask -TaskName 'DailyEmailBackupWake' -Action $action -Trigger $trigger -Description 'Starts Thunderbird so Daily Email Backup can run.' -Force | Out-Null
+    Register-ScheduledTask -TaskName 'DailyEmailBackupWake-aryanxch' -Action $action -Trigger $trigger -Description 'Starts Thunderbird so Daily Email Backup can run.' -Force | Out-Null
     Write-Host 'Registered a 2:00 AM Thunderbird wake task.'
 } else {
     Write-Warning 'Thunderbird was not found, so no wake task was registered. Open Thunderbird daily or create the task after installing Thunderbird.'

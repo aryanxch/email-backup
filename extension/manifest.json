@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "Daily Email Backup",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Back up all Thunderbird accounts and folders to a local directory.",
   "browser_specific_settings": {
     "gecko": {

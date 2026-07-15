@@ -1,9 +1,11 @@
 {
   "name": "thunderbird-email-backup",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "scripts": {
     "package:addon": "mkdir -p dist && cd extension && zip -qr ../dist/thunderbird-email-backup.xpi . -x '*.DS_Store'",
+    "stage:windows": "node scripts/stage-windows-runtime.js",
+    "package:macos": "sh scripts/build-macos-installer.sh",
     "test": "node --test native-host/test/*.test.js"
   }
 }

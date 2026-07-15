@@ -9,7 +9,23 @@ It has two pieces:
 
 No email content, credentials, or metadata is sent to a server.
 
-## Quick start
+## Install (recommended)
+
+1. Open [GitHub Releases](https://github.com/aryanxch/email-backup/releases) and download the installer for the computer:
+
+   - Windows: `DailyEmailBackup-windows-x64-setup.exe`
+   - macOS Apple Silicon: `DailyEmailBackup-macos-arm64.pkg`
+   - macOS Intel: `DailyEmailBackup-macos-x86_64.pkg`
+
+2. Open the download and complete the installer. It installs the local backup writer and registers the daily 2:00 AM wake-up task.
+3. In Thunderbird, choose **Add-ons and Themes → gear menu → Install Add-on From File**, then select the bundled `Install Thunderbird Add-on.xpi` file. Approve its permission prompt.
+4. Click the **Email Backup** toolbar button, choose an absolute backup-folder path and daily time, then click **Save and back up now**.
+
+No Node.js, terminal commands, or manual native-host registration are needed for installed releases. The one Thunderbird add-on approval is intentionally required: Thunderbird does not let an installer silently grant all-email access.
+
+The installers are not yet code-signed or notarized; macOS and Windows may show a warning until signing certificates are configured.
+
+## Build from source
 
 1. Install [Node.js 20 or later](https://nodejs.org/).
 2. Clone this repository and enter it:
@@ -78,7 +94,7 @@ Set-ExecutionPolicy -Scope Process Bypass
 
 It registers the native-messaging manifest under the current user's registry hive.
 
-To remove the optional wake task later, use `launchctl bootout gui/$(id -u) ~/Library/LaunchAgents/com.local.daily-email-backup.wake.plist` on macOS, or `Unregister-ScheduledTask -TaskName 'DailyEmailBackupWake' -Confirm:$false` in PowerShell on Windows.
+To remove the optional wake task later, use `launchctl bootout gui/$(id -u) ~/Library/LaunchAgents/com.local.daily-email-backup.wake.plist` on macOS, or `Unregister-ScheduledTask -TaskName 'DailyEmailBackupWake-aryanxch' -Confirm:$false` in PowerShell on Windows.
 
 ## Security model
 
@@ -86,4 +102,4 @@ The add-on asks Thunderbird only for account/folder information, read access to 
 
 ## Production packaging
 
-This source package is suitable for an internal pilot. A production distribution should bundle the helper as a signed standalone executable (rather than relying on Node.js) and sign/notarize the macOS app and sign the Windows installer. Thunderbird add-ons distributed to other users should also be signed through addons.thunderbird.net or deployed through an organization-managed Thunderbird policy.
+Pushing a version tag such as `v0.2.0` builds installer assets through the GitHub Actions workflow. The release packages bundle Node only as an internal runtime for the local helper; end users do not install Node. Before broad distribution, configure Windows code signing and macOS Developer ID signing/notarization. Thunderbird still shows its own add-on permission prompt by design.
