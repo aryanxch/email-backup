@@ -1,0 +1,13 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="popup.css"></head>
+<body>
+  <main>
+    <h1>Email Backup</h1>
+    <label>Backup folder<input id="backupRoot" type="text" placeholder="/Users/name/Email Backup or C:\\Email Backup"></label>
+    <label>Daily backup time<input id="dailyTime" type="time" value="02:00"></label>
+    <p id="status" role="status">Loading…</p>
+    <button id="save">Save and back up now</button>
+    <button id="backup" class="secondary">Back up now</button>
+  </main>
+  <script src="popup.js"></script>
+</body></html>
